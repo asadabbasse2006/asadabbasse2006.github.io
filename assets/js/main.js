@@ -349,3 +349,22 @@ function initLeetCodeStats() {
     })
     .catch(() => { /* API unreachable — placeholders stay as-is */ });
 }
+
+function initGitHubStats() {
+  fetch('https://api.github.com/users/YOUR_GITHUB_USERNAME')
+    .then((res) => res.json())
+    .then((data) => {
+      const cards = document.querySelectorAll('.github-stats .stat-num');
+      if (cards[0]) cards[0].dataset.count = data.public_repos;
+      if (cards[2]) cards[2].dataset.count = data.followers;
+    })
+    .catch(() => {});
+  fetch(`https://api.github.com/users/asadabbasse2006/repos?per_page=100`)
+    .then((res) => res.json())
+    .then((repos) => {
+      const stars = repos.reduce((sum, r) => sum + r.stargazers_count, 0);
+      const el = document.querySelectorAll('.github-stats .stat-num')[1];
+      if (el) el.dataset.count = stars;
+    })
+    .catch(() => {});
+}
