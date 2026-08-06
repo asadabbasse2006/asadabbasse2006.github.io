@@ -336,3 +336,16 @@
     initCustomCursor();
   });
 })();
+
+function initLeetCodeStats() {
+  const username = 'YOUR_LEETCODE_USERNAME';
+  fetch(`https://leetcode-stats-api.herokuapp.com/${username}`)
+    .then((res) => res.json())
+    .then((data) => {
+      const solvedEl = document.getElementById('lc-solved');
+      if (solvedEl && data.totalSolved) solvedEl.dataset.count = data.totalSolved;
+      const rankEl = document.getElementById('lc-rating');
+      if (rankEl && data.ranking) rankEl.textContent = data.ranking;
+    })
+    .catch(() => { /* API unreachable — placeholders stay as-is */ });
+}
