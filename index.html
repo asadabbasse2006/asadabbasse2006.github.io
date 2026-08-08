@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asad Abbas — Backend &amp; AI Software Engineer</title>
+    <meta
+      name="title"
+      content="Asad Abbas — Backend &amp; AI Software Engineer"
+    />
+    <meta
+      name="description"
+      content="Portfolio of Asad Abbas, a Software Engineer building scalable backend systems and intelligent AI-powered applications with Python, Django, LLMs, RAG, and LangChain."
+    />
+    <meta
+      name="keywords"
+      content="Asad Abbas, Software Engineer, Backend Developer, AI Engineer, Python, Django, LangChain, RAG, LLM, COMSATS"
+    />
+    <meta name="author" content="Asad Abbas" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://asadabbas.dev/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://asadabbas.dev/" />
+    <meta
+      property="og:title"
+      content="Asad Abbas — Backend &amp; AI Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="I build scalable backend systems and intelligent AI-powered applications using Python, Django, LLMs, RAG, and LangChain."
+    />
+    <meta property="og:image" content="assets/images/og-cover.jpg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://asadabbas.dev/" />
+    <meta
+      name="twitter:title"
+      content="Asad Abbas — Backend &amp; AI Software Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="I build scalable backend systems and intelligent AI-powered applications using Python, Django, LLMs, RAG, and LangChain."
+    />
+    <meta name="twitter:image" content="assets/images/og-cover.jpg" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 (grid + a few components only) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Tailwind (utility layer only — prefixed + preflight disabled so it never fights Bootstrap or our own CSS) -->
+    <script>
+      window.tailwind = window.tailwind || {};
+      tailwind = {
+        config: { prefix: "tw-", corePlugins: { preflight: false } },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Site CSS (load last so it wins) -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Asad Abbas",
+        "url": "https://asadabbas.dev/",
+        "jobTitle": "Software Engineering Intern",
+        "worksFor": { "@type": "Organization", "name": "Fantech Labs" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "COMSATS University Islamabad, Sahiwal Campus"
+        },
+        "knowsAbout": [
+          "Python",
+          "Django",
+          "REST APIs",
+          "Large Language Models",
+          "RAG",
+          "LangChain"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ============ LOADING SCREEN ============ -->
+    <div id="loading-screen" aria-hidden="true">
+      <div class="loader-mark">
+        <span class="loader-bracket">&lt;</span>
+        <span class="loader-name">AA</span>
+        <span class="loader-bracket">/&gt;</span>
+      </div>
+      <div class="loader-bar"><span id="loader-progress"></span></div>
+    </div>
+
+    <!-- ============ SCROLL PROGRESS BAR ============ -->
+    <div
+      id="scroll-progress"
+      role="progressbar"
+      aria-label="Page scroll progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    ></div>
+
+    <!-- ============ CURSOR (decorative, JS-driven) ============ -->
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
+
+    <!-- ============ SKIP LINK ============ -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ============ COMMAND PALETTE ============ -->
+    <div
+      class="command-palette"
+      id="command-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      hidden
+    >
+      <div class="command-palette__backdrop" data-cmdk-close></div>
+      <div class="command-palette__panel">
+        <div class="command-palette__input-row">
+          <i class="bi bi-terminal"></i>
+          <input
+            type="text"
+            id="cmdk-input"
+            placeholder="Type a command or search…"
+            autocomplete="off"
+            aria-label="Command palette search"
+          />
+          <kbd>Esc</kbd>
+        </div>
+        <ul class="command-palette__list" id="cmdk-list" role="listbox">
+          <li role="option" data-target="#home">
+            <i class="bi bi-house"></i> Home
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#about">
+            <i class="bi bi-person"></i> About
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#skills">
+            <i class="bi bi-cpu"></i> Skills
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#experience">
+            <i class="bi bi-briefcase"></i> Experience
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#projects">
+            <i class="bi bi-kanban"></i> Projects
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#ai-journey">
+            <i class="bi bi-stars"></i> AI Journey
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#github">
+            <i class="bi bi-github"></i> GitHub
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#leetcode">
+            <i class="bi bi-code-square"></i> LeetCode
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#certificates">
+            <i class="bi bi-patch-check"></i> Certificates
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#insights">
+            <i class="bi bi-journal-text"></i> Insights
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-target="#contact">
+            <i class="bi bi-envelope"></i> Contact
+            <span class="cmdk-hint">Go to</span>
+          </li>
+          <li role="option" data-action="resume">
+            <i class="bi bi-file-earmark-arrow-down"></i> Download Resume
+            <span class="cmdk-hint">Action</span>
+          </li>
+          <li role="option" data-action="copy-email">
+            <i class="bi bi-clipboard"></i> Copy Email
+            <span class="cmdk-hint">Action</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar-custom" id="navbar">
+      <nav class="navbar-inner" aria-label="Primary navigation">
+        <a href="#home" class="nav-logo" aria-label="Asad Abbas — home">
+          <span class="nav-logo__bracket">&lt;</span>Asad<span
+            class="nav-logo__accent"
+            >.dev</span
+          ><span class="nav-logo__bracket">/&gt;</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" data-nav-link>Home</a></li>
+          <li><a href="#about" data-nav-link>About</a></li>
+          <li><a href="#skills" data-nav-link>Skills</a></li>
+          <li><a href="#experience" data-nav-link>Experience</a></li>
+          <li><a href="#projects" data-nav-link>Projects</a></li>
+          <li><a href="#achievements" data-nav-link>Achievements</a></li>
+          <li><a href="#certificates" data-nav-link>Certificates</a></li>
+          <li><a href="#contact" data-nav-link>Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            class="nav-icon-btn"
+            id="cmdk-trigger"
+            aria-label="Open command palette (Ctrl+K)"
+          >
+            <i class="bi bi-search"></i><kbd>⌘K</kbd>
+          </button>
+          <a
+            href="assets/resume/Asad_Abbas_Resume.pdf"
+            class="btn-resume"
+            download
+          >
+            <i class="bi bi-download"></i> Resume
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- ============ HERO ============ -->
+      <section id="home" class="hero" aria-label="Introduction">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-grid-overlay"></div>
+          <div class="blob blob--one"></div>
+          <div class="blob blob--two"></div>
+          <div class="blob blob--three"></div>
+          <canvas id="particles-canvas" aria-hidden="true"></canvas>
+          <div class="floating-shape floating-shape--1"></div>
+          <div class="floating-shape floating-shape--2"></div>
+          <div class="floating-shape floating-shape--3"></div>
+        </div>
+
+        <div class="hero-content container">
+          <p class="hero-eyebrow reveal-up">
+            <span class="pulse-dot"></span> Available for internships &amp;
+            collaborations
+          </p>
+
+          <h1 class="hero-name reveal-up" style="--delay: 1">Asad Abbas</h1>
+
+          <h2 class="hero-role reveal-up" style="--delay: 2">
+            <span id="typing-target" class="typing-target"></span
+            ><span class="typing-cursor" aria-hidden="true">|</span>
+          </h2>
+
+          <p class="hero-intro reveal-up" style="--delay: 3">
+            I build scalable backend systems and intelligent AI-powered
+            applications using Python, Django, FastAPI, Large Language Models,
+            Retrieval-Augmented Generation (RAG), and LangChain.
+          </p>
+
+          <div class="hero-cta reveal-up" style="--delay: 4">
+            <a href="#projects" class="btn-glow btn-glow--primary"
+              >View Projects</a
+            >
+            <a
+              href="assets/resume/Asad_Abbas_Resume.pdf"
+              class="btn-glow btn-glow--ghost"
+              download
+              >Download Resume</a
+            >
+            <a href="#contact" class="btn-glow btn-glow--ghost">Contact Me</a>
+          </div>
+
+          <div class="hero-socials reveal-up" style="--delay: 5">
+            <a
+              href="https://github.com/asadabbasse2006"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub profile"
+              ><i class="bi bi-github"></i
+            ></a>
+            <a
+              href="https://linkedin.com/in/asadabbasse2006"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn profile"
+              ><i class="bi bi-linkedin"></i
+            ></a>
+            <a
+              href="https://youtube.com/@asadabbasse2006"
+              target="_blank"
+              rel="noopener"
+              aria-label="YouTube channel"
+              ><i class="bi bi-youtube"></i
+            ></a>
+            <a href="mailto:asadse2006@gmail.com" aria-label="Send an email"
+              ><i class="bi bi-envelope"></i
+            ></a>
+          </div>
+
+          <div
+            class="hero-photo-frame reveal-up"
+            style="--delay: 2"
+            aria-hidden="true"
+          >
+            <div class="hero-photo-placeholder">
+              <img
+                src="assets/images/pp.jpg"
+                alt="Asad Abbas"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  border-radius: inherit;
+                "
+              />
+            </div>
+            <div class="hero-photo-glow"></div>
+          </div>
+        </div>
+
+        <a
+          href="#about"
+          class="scroll-cue"
+          aria-label="Scroll to About section"
+        >
+          <span></span>
+        </a>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="section" aria-labelledby="about-heading">
+        <div class="container">
+          <p class="section-eyebrow reveal-up">About</p>
+          <h2 id="about-heading" class="section-heading reveal-up">Who I am</h2>
+
+          <div class="about-grid">
+            <div class="about-copy reveal-up">
+              <p>
+                I'm a Software Engineering student at COMSATS University
+                Islamabad (Sahiwal Campus), currently in my 6th semester and
+                working as a Software Engineering Intern at Fantech Labs. My
+                work sits at the intersection of backend engineering and applied
+                AI — building REST APIs and data-driven systems in Python and
+                FastAPI, then extending them with LLM-powered features using RAG
+                and LangChain.
+              </p>
+              <p>
+                I care about problem solving over pattern matching, and about
+                software architecture that stays readable as it grows. Outside
+                of coursework and internship work, I'm continuously exploring
+                modern AI application design — from vector databases and
+                embeddings to agentic workflows — and documenting what I learn
+                along the way.
+              </p>
+              <p class="about-goal">
+                <i class="bi bi-flag"></i>
+                <strong>Career goal:</strong> Become a world-class AI Engineer
+                and Software Engineer building intelligent systems that solve
+                real-world problems.
+              </p>
+
+              <div class="about-education">
+                <div class="about-education__icon">
+                  <i class="bi bi-mortarboard"></i>
+                </div>
+                <div>
+                  <p class="about-education__degree">BS Software Engineering</p>
+                  <p class="about-education__school">
+                    COMSATS University Islamabad, Sahiwal Campus
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-facts reveal-up">
+              <div class="fact-card">
+                <i class="bi bi-code-slash"></i>
+                <p>Software Engineering</p>
+              </div>
+              <div class="fact-card">
+                <i class="bi bi-hdd-network"></i>
+                <p>Backend Development</p>
+              </div>
+              <div class="fact-card">
+                <i class="bi bi-stars"></i>
+                <p>Artificial Intelligence</p>
+              </div>
+              <div class="fact-card">
+                <i class="bi bi-lightbulb"></i>
+                <p>Problem Solving</p>
+              </div>
+              <div class="fact-card">
+                <i class="bi bi-diagram-3"></i>
+                <p>Modern Software Architecture</p>
+              </div>
+              <div class="fact-card">
+                <i class="bi bi-arrow-repeat"></i>
+                <p>Continuous Learning</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section
+        id="skills"
+        class="section section--alt"
+        aria-labelledby="skills-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Skills</p>
+          <h2 id="skills-heading" class="section-heading reveal-up">
+            What I work with
+          </h2>
+
+          <div class="skills-grid">
+            <div class="skill-category reveal-up">
+              <h3><i class="bi bi-braces"></i> Programming Languages</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">SQL</span>
+              </div>
+            </div>
+
+            <div class="skill-category reveal-up">
+              <h3><i class="bi bi-server"></i> Backend</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Django</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">REST APIs</span>
+              </div>
+            </div>
+
+            <div class="skill-category reveal-up">
+              <h3><i class="bi bi-stars"></i> Artificial Intelligence</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">LLMs</span>
+                <span class="skill-tag">RAG</span>
+                <span class="skill-tag">LangChain</span>
+                <span class="skill-tag">Prompt Engineering</span>
+                <span class="skill-tag">AI Agents</span>
+                <span class="skill-tag">Vector Databases</span>
+                <span class="skill-tag">Embeddings</span>
+              </div>
+            </div>
+
+            <div class="skill-category reveal-up">
+              <h3><i class="bi bi-database"></i> Databases</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">SQLite</span>
+              </div>
+            </div>
+
+            <div class="skill-category reveal-up">
+              <h3><i class="bi bi-tools"></i> Tools</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">GitHub</span>
+                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">Postman</span>
+                <span class="skill-tag">Linux</span>
+                <span class="skill-tag">Figma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TECH STACK ============ -->
+      <section
+        id="tech-stack"
+        class="section"
+        aria-labelledby="tech-stack-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Tech Stack</p>
+          <h2 id="tech-stack-heading" class="section-heading reveal-up">
+            Tools of the trade
+          </h2>
+
+          <div class="tech-stack-grid">
+            <div class="tech-group reveal-up">
+              <h4>Languages</h4>
+              <div class="tech-icons">
+                <div class="tech-icon" title="Python">
+                  <i class="bi bi-filetype-py"></i><span>Python</span>
+                </div>
+                <div class="tech-icon" title="Java">
+                  <i class="bi bi-cup-hot"></i><span>Java</span>
+                </div>
+                <div class="tech-icon" title="C++">
+                  <i class="bi bi-braces-asterisk"></i><span>C++</span>
+                </div>
+                <div class="tech-icon" title="JavaScript">
+                  <i class="bi bi-filetype-js"></i><span>JavaScript</span>
+                </div>
+                <div class="tech-icon" title="SQL">
+                  <i class="bi bi-filetype-sql"></i><span>SQL</span>
+                </div>
+              </div>
+            </div>
+            <div class="tech-group reveal-up">
+              <h4>Frameworks &amp; Backend</h4>
+              <div class="tech-icons">
+                <div class="tech-icon" title="Django">
+                  <i class="bi bi-diagram-2"></i><span>Django</span>
+                </div>
+                <div class="tech-icon" title="FastAPI">
+                  <i class="bi bi-lightning-charge"></i><span>FastAPI</span>
+                </div>
+                <div class="tech-icon" title="REST APIs">
+                  <i class="bi bi-hdd-network"></i><span>REST APIs</span>
+                </div>
+              </div>
+            </div>
+            <div class="tech-group reveal-up">
+              <h4>Artificial Intelligence</h4>
+              <div class="tech-icons">
+                <div class="tech-icon" title="LangChain">
+                  <i class="bi bi-link-45deg"></i><span>LangChain</span>
+                </div>
+                <div class="tech-icon" title="LLMs">
+                  <i class="bi bi-stars"></i><span>LLMs</span>
+                </div>
+                <div class="tech-icon" title="Vector Databases">
+                  <i class="bi bi-collection"></i><span>Vector DBs</span>
+                </div>
+              </div>
+            </div>
+            <div class="tech-group reveal-up">
+              <h4>Databases</h4>
+              <div class="tech-icons">
+                <div class="tech-icon" title="MySQL">
+                  <i class="bi bi-database"></i><span>MySQL</span>
+                </div>
+                <div class="tech-icon" title="SQLite">
+                  <i class="bi bi-database-fill"></i><span>SQLite</span>
+                </div>
+              </div>
+            </div>
+            <div class="tech-group reveal-up">
+              <h4>Developer Tools</h4>
+              <div class="tech-icons">
+                <div class="tech-icon" title="VS Code">
+                  <i class="bi bi-code-square"></i><span>VS Code</span>
+                </div>
+                <div class="tech-icon" title="Postman">
+                  <i class="bi bi-send"></i><span>Postman</span>
+                </div>
+                <div class="tech-icon" title="Figma">
+                  <i class="bi bi-vector-pen"></i><span>Figma</span>
+                </div>
+              </div>
+            </div>
+            <div class="tech-group reveal-up">
+              <h4>Version Control</h4>
+              <div class="tech-icons">
+                <div class="tech-icon" title="Git">
+                  <i class="bi bi-git"></i><span>Git</span>
+                </div>
+                <div class="tech-icon" title="GitHub">
+                  <i class="bi bi-github"></i><span>GitHub</span>
+                </div>
+              </div>
+            </div>
+            <div class="tech-group reveal-up">
+              <h4>Operating Systems</h4>
+              <div class="tech-icons">
+                <div class="tech-icon" title="Linux">
+                  <i class="bi bi-terminal"></i><span>Linux</span>
+                </div>
+              </div>
+            </div>
+            <div class="tech-group reveal-up">
+              <h4>Deployment</h4>
+              <div class="tech-icons">
+                <div
+                  class="tech-icon tech-icon--placeholder"
+                  title="Coming soon"
+                >
+                  <i class="bi bi-cloud-arrow-up"></i><span>Exploring</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section
+        id="experience"
+        class="section section--alt"
+        aria-labelledby="experience-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Experience</p>
+          <h2 id="experience-heading" class="section-heading reveal-up">
+            Where I've worked
+          </h2>
+
+          <div class="timeline">
+            <div class="timeline-item reveal-up">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-card__header">
+                  <div class="timeline-logo" aria-hidden="true">
+                    <i class="bi bi-building"></i>
+                  </div>
+                  <div>
+                    <h3>Software Engineering Intern</h3>
+                    <p class="timeline-company">Fantech Labs</p>
+                  </div>
+                  <span class="timeline-date">July 6, 2026 — Present</span>
+                </div>
+                <ul class="timeline-list">
+                  <li>Developing scalable web applications.</li>
+                  <li>Designing backend systems using Python and Django.</li>
+                  <li>Building RESTful APIs.</li>
+                  <li>Designing intelligent AI applications using LLMs.</li>
+                  <li>
+                    Developing Retrieval-Augmented Generation (RAG) systems
+                    using LangChain.
+                  </li>
+                  <li>Working with vector databases and embeddings.</li>
+                  <li>Collaborating with Git and GitHub.</li>
+                  <li>Participating in code reviews.</li>
+                  <li>Following software engineering best practices.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CURRENTLY LEARNING ============ -->
+      <section
+        id="currently-learning"
+        class="section"
+        aria-labelledby="learning-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Always growing</p>
+          <h2 id="learning-heading" class="section-heading reveal-up">
+            Currently Learning
+          </h2>
+          <p class="section-sub reveal-up">
+            This list evolves as new technologies enter the picture — check back
+            for updates.
+          </p>
+
+          <div class="learning-grid">
+            <div class="learning-card reveal-up">
+              <i class="bi bi-stars"></i><span>Large Language Models</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-search"></i
+              ><span>Retrieval-Augmented Generation</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-link-45deg"></i><span>LangChain</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-robot"></i><span>AI Agents</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-chat-square-text"></i
+              ><span>Prompt Engineering</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-collection"></i><span>Vector Databases</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-diagram-3"></i><span>Semantic Search</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-plug"></i><span>Model Context Protocol</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-cpu"></i><span>Agentic AI</span>
+            </div>
+            <div class="learning-card reveal-up">
+              <i class="bi bi-building-gear"></i
+              ><span>AI Application Architecture</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AI JOURNEY ============ -->
+      <section
+        id="ai-journey"
+        class="section section--alt"
+        aria-labelledby="ai-journey-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Focus</p>
+          <h2 id="ai-journey-heading" class="section-heading reveal-up">
+            Artificial Intelligence Journey
+          </h2>
+          <p class="ai-journey-copy reveal-up">
+            I am actively exploring Generative AI and building intelligent
+            applications powered by Large Language Models. My current focus is
+            on Retrieval-Augmented Generation (RAG), LangChain, prompt
+            engineering, vector databases, semantic search, and AI-powered
+            assistants capable of understanding and retrieving knowledge
+            efficiently.
+          </p>
+
+          <div class="ai-badges reveal-up">
+            <span class="ai-badge">LLMs</span>
+            <span class="ai-badge">RAG</span>
+            <span class="ai-badge">LangChain</span>
+            <span class="ai-badge">Prompt Engineering</span>
+            <span class="ai-badge">Vector Databases</span>
+            <span class="ai-badge">Semantic Search</span>
+            <span class="ai-badge">AI Agents</span>
+          </div>
+
+          <!-- Learning Roadmap -->
+          <h3 id="roadmap" class="roadmap-heading reveal-up">
+            My Learning Roadmap
+          </h3>
+          <div class="roadmap" role="list">
+            <div
+              class="roadmap-step roadmap-step--done reveal-up"
+              role="listitem"
+            >
+              <div class="roadmap-marker"><i class="bi bi-check-lg"></i></div>
+              <p>Backend Development</p>
+            </div>
+            <div
+              class="roadmap-step roadmap-step--done reveal-up"
+              role="listitem"
+            >
+              <div class="roadmap-marker"><i class="bi bi-check-lg"></i></div>
+              <p>Full Stack Development</p>
+            </div>
+            <div
+              class="roadmap-step roadmap-step--active reveal-up"
+              role="listitem"
+            >
+              <div class="roadmap-marker">
+                <i class="bi bi-arrow-repeat"></i>
+              </div>
+              <p>Artificial Intelligence</p>
+            </div>
+            <div
+              class="roadmap-step roadmap-step--active reveal-up"
+              role="listitem"
+            >
+              <div class="roadmap-marker">
+                <i class="bi bi-arrow-repeat"></i>
+              </div>
+              <p>LLMs</p>
+            </div>
+            <div
+              class="roadmap-step roadmap-step--active reveal-up"
+              role="listitem"
+            >
+              <div class="roadmap-marker">
+                <i class="bi bi-arrow-repeat"></i>
+              </div>
+              <p>RAG</p>
+            </div>
+            <div
+              class="roadmap-step roadmap-step--active reveal-up"
+              role="listitem"
+            >
+              <div class="roadmap-marker">
+                <i class="bi bi-arrow-repeat"></i>
+              </div>
+              <p>LangChain</p>
+            </div>
+            <div class="roadmap-step reveal-up" role="listitem">
+              <div class="roadmap-marker">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <p>AI Agents</p>
+            </div>
+            <div class="roadmap-step reveal-up" role="listitem">
+              <div class="roadmap-marker">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <p>Cloud Technologies</p>
+            </div>
+            <div class="roadmap-step reveal-up" role="listitem">
+              <div class="roadmap-marker">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <p>System Design</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURED PROJECTS ============ -->
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Projects</p>
+          <h2 id="projects-heading" class="section-heading reveal-up">
+            Featured Projects
+          </h2>
+
+          <div class="featured-projects-grid">
+            <article
+              class="project-card project-card--featured reveal-up"
+              data-category="mobile,fullstack"
+            >
+              <div class="project-card__media">
+                <div class="project-card__img-placeholder">
+                  <i class="bi bi-truck"></i>
+                </div>
+                <div class="project-badges">
+                  <span class="badge-status badge-status--completed"
+                    >Completed</span
+                  >
+                  <span class="badge-category">Full Stack</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3>COMSATS Transport Management System</h3>
+                <p>
+                  A full-stack Flutter app for university transport, with
+                  student, admin, and driver roles.
+                </p>
+                <ul class="project-features">
+                  <li>
+                    Firebase Auth &amp; Firestore across three role-based
+                    dashboards
+                  </li>
+                  <li>Live bus tracking with Google Maps</li>
+                  <li>QR-code based boarding/verification</li>
+                  <li>Deployed to both Android and web</li>
+                </ul>
+                <p class="project-challenge">
+                  <strong>Challenges solved:</strong> Gradle/platform build
+                  mismatches, Firebase configuration across platforms, and
+                  Google Maps API billing setup.
+                </p>
+                <div class="project-stack">
+                  <span>Flutter</span><span>Firebase</span
+                  ><span>Google Maps API</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="#"
+                    class="btn-outline-glow"
+                    aria-label="View source on GitHub"
+                    ><i class="bi bi-github"></i> Code</a
+                  >
+                  <a
+                    href="#"
+                    class="btn-outline-glow"
+                    aria-label="View live demo"
+                    >Live Demo <i class="bi bi-arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card project-card--featured reveal-up"
+              data-category="ai,backend"
+            >
+              <div class="project-card__media">
+                <div class="project-card__img-placeholder">
+                  <i class="bi bi-robot"></i>
+                </div>
+                <div class="project-badges">
+                  <span class="badge-status badge-status--completed"
+                    >Completed</span
+                  >
+                  <span class="badge-category">AI</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3>AI Restaurant Ordering Assistant</h3>
+                <p>
+                  A conversational chatbot that takes restaurant orders using
+                  Google's Gemini API with function calling.
+                </p>
+                <ul class="project-features">
+                  <li>
+                    Function-calling tools: add_item, remove_item, get_bill
+                  </li>
+                  <li>Natural-language order management end to end</li>
+                  <li>Built on the google-genai Python SDK</li>
+                </ul>
+                <p class="project-challenge">
+                  <strong>Challenges solved:</strong> mapping free-form
+                  conversation reliably onto structured order-state tool calls.
+                </p>
+                <div class="project-stack">
+                  <span>Python</span><span>Gemini API</span
+                  ><span>Function Calling</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="#"
+                    class="btn-outline-glow"
+                    aria-label="View source on GitHub"
+                    ><i class="bi bi-github"></i> Code</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card project-card--featured reveal-up"
+              data-category="ai,research"
+            >
+              <div class="project-card__media">
+                <div class="project-card__img-placeholder">
+                  <i class="bi bi-search"></i>
+                </div>
+                <div class="project-badges">
+                  <span class="badge-status badge-status--research"
+                    >Research</span
+                  >
+                  <span class="badge-category">AI</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3>RAG Knowledge Base</h3>
+                <p>
+                  An in-progress Retrieval-Augmented Generation system for
+                  querying document collections with LangChain.
+                </p>
+                <ul class="project-features">
+                  <li>
+                    Chunking &amp; embedding pipeline for source documents
+                  </li>
+                  <li>Vector-store backed semantic retrieval</li>
+                  <li>LangChain-orchestrated answer generation</li>
+                </ul>
+                <p class="project-challenge">
+                  <strong>Currently exploring:</strong> retrieval quality tuning
+                  and citation-grounded responses.
+                </p>
+                <div class="project-stack">
+                  <span>Python</span><span>LangChain</span
+                  ><span>Vector DB</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="#"
+                    class="btn-outline-glow"
+                    aria-label="View source on GitHub"
+                    ><i class="bi bi-github"></i> Code</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- ALL PROJECTS -->
+          <div class="all-projects-header reveal-up">
+            <h3>All Projects</h3>
+            <div
+              class="project-filters"
+              role="tablist"
+              aria-label="Filter projects by category"
+            >
+              <button
+                class="filter-btn is-active"
+                data-filter="all"
+                role="tab"
+                aria-selected="true"
+              >
+                All
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="ai"
+                role="tab"
+                aria-selected="false"
+              >
+                AI
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="backend"
+                role="tab"
+                aria-selected="false"
+              >
+                Backend
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="fullstack"
+                role="tab"
+                aria-selected="false"
+              >
+                Full Stack
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="web"
+                role="tab"
+                aria-selected="false"
+              >
+                Web
+              </button>
+            </div>
+          </div>
+
+          <div class="all-projects-grid">
+            <article
+              class="project-card-mini reveal-up"
+              data-category="fullstack,web"
+            >
+              <span class="badge-status badge-status--progress">Planned</span>
+              <h4>Patient Management System</h4>
+              <p>
+                Role-based system for patient records, appointments, and
+                history.
+              </p>
+              <div class="project-stack">
+                <span>Django</span><span>MySQL</span>
+              </div>
+            </article>
+            <article
+              class="project-card-mini reveal-up"
+              data-category="fullstack,web"
+            >
+              <span class="badge-status badge-status--progress">Planned</span>
+              <h4>Hospital Management System</h4>
+              <p>Administrative platform for staff, wards, and scheduling.</p>
+              <div class="project-stack">
+                <span>Django</span><span>REST APIs</span>
+              </div>
+            </article>
+            <article class="project-card-mini reveal-up" data-category="web">
+              <span class="badge-status badge-status--progress">Planned</span>
+              <h4>Personal Expense Tracker</h4>
+              <p>
+                Lightweight budgeting app with category-based spend insights.
+              </p>
+              <div class="project-stack">
+                <span>Python</span><span>SQLite</span>
+              </div>
+            </article>
+            <article
+              class="project-card-mini reveal-up"
+              data-category="ai,backend"
+            >
+              <span class="badge-status badge-status--progress"
+                >In Progress</span
+              >
+              <h4>AI Document Assistant</h4>
+              <p>
+                Assistant that answers questions grounded in uploaded documents.
+              </p>
+              <div class="project-stack">
+                <span>LangChain</span><span>FastAPI</span>
+              </div>
+            </article>
+            <article class="project-card-mini reveal-up" data-category="ai">
+              <span class="badge-status badge-status--progress">Planned</span>
+              <h4>LLM Chat Application</h4>
+              <p>Multi-session chat interface backed by an LLM API.</p>
+              <div class="project-stack">
+                <span>Python</span><span>LLM API</span>
+              </div>
+            </article>
+            <article
+              class="project-card-mini reveal-up"
+              data-category="ai,research"
+            >
+              <span class="badge-status badge-status--progress">Planned</span>
+              <h4>Research Assistant using LangChain</h4>
+              <p>
+                Agentic assistant that searches, summarizes, and cites sources.
+              </p>
+              <div class="project-stack">
+                <span>LangChain</span><span>AI Agents</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GITHUB ============ -->
+      <section
+        id="github"
+        class="section section--alt"
+        aria-labelledby="github-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Open Source Activity</p>
+          <h2 id="github-heading" class="section-heading reveal-up">GitHub</h2>
+
+          <div class="github-grid">
+            <div class="github-card github-card--wide reveal-up">
+              <h4>Contribution Graph</h4>
+              <img
+                src="https://ghchart.rshah.org/3B82F6/asadabbasse2006"
+                alt="GitHub contribution graph"
+                style="width: 100%; border-radius: 12px"
+              />
+            </div>
+            <div class="github-card reveal-up">
+              <h4>Most Used Languages</h4>
+              <img
+                src="https://github-readme-stats.vercel.app/api/top-langs/?username=asadabbasse2006&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=38BDF8&text_color=CBD5E1"
+                alt="Most used languages"
+                style="width: 100%; border-radius: 12px"
+              />
+            </div>
+            <div class="github-card reveal-up">
+              <h4>Stats</h4>
+              <img
+                src="https://github-readme-stats.vercel.app/api?username=asadabbasse2006&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=38BDF8&text_color=CBD5E1"
+                alt="GitHub stats"
+                style="width: 100%; border-radius: 12px"
+              />
+            </div>
+            <div class="github-card github-card--wide reveal-up">
+              <h4>Pinned Repositories</h4>
+              <div style="display: flex; flex-wrap: wrap; gap: 16px">
+                <img
+                  src="https://github-readme-stats.vercel.app/api/pin/?username=asadabbasse2006&repo=COMSATS-Transport-Management-System-Web&theme=tokyonight&hide_border=true&bg_color=00000000"
+                  alt="Pinned repo: COMSATS Transport Management System Web"
+                  style="flex: 1; min-width: 280px; border-radius: 12px"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LEETCODE ============ -->
+      <section id="leetcode" class="section" aria-labelledby="leetcode-heading">
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Problem Solving</p>
+          <h2 id="leetcode-heading" class="section-heading reveal-up">
+            LeetCode
+          </h2>
+          <img
+            src="https://leetcard.jacoblin.cool/asadabbasse2006?theme=dark&font=JetBrains%20Mono&ext=heatmap"
+            alt="LeetCode stats for asadabbasse2006"
+            style="width: 100%; border-radius: 16px; margin-top: 24px"
+          />
+        </div>
+      </section>
+
+      <!-- ============ ACHIEVEMENTS ============ -->
+      <section
+        id="achievements"
+        class="section section--alt"
+        aria-labelledby="achievements-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Achievements</p>
+          <h2 id="achievements-heading" class="section-heading reveal-up">
+            Milestones so far
+          </h2>
+
+          <div class="achievements-grid">
+            <div class="achievement-card reveal-up">
+              <span class="stat-num" data-count="100">0</span
+              ><span class="stat-suffix">+</span>
+              <p>LeetCode Problems Solved</p>
+            </div>
+            <div class="achievement-card reveal-up">
+              <span class="stat-num" data-count="4">0</span
+              ><span class="stat-suffix">+</span>
+              <p>Full Stack Projects</p>
+            </div>
+            <div class="achievement-card reveal-up">
+              <span class="stat-num" data-count="3">0</span
+              ><span class="stat-suffix">+</span>
+              <p>AI Applications</p>
+            </div>
+            <div class="achievement-card reveal-up">
+              <i class="bi bi-camera-reels"></i>
+              <p>Technical Content Creator</p>
+            </div>
+            <div class="achievement-card reveal-up">
+              <i class="bi bi-arrow-repeat"></i>
+              <p>Continuous Learner</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CERTIFICATES ============ -->
+      <section
+        id="certificates"
+        class="section"
+        aria-labelledby="certificates-heading"
+      >
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Certificates</p>
+          <h2 id="certificates-heading" class="section-heading reveal-up">
+            Certifications
+          </h2>
+
+          <div class="certificates-grid">
+            <div class="certificate-card reveal-up" data-lightbox-item>
+              <div class="certificate-card__img-placeholder">
+                <i class="bi bi-patch-check"></i>
+              </div>
+              <h4>CS50: Introduction to Python</h4>
+              <p>Harvard University (edX)</p>
+            </div>
+            <div class="certificate-card reveal-up" data-lightbox-item>
+              <div class="certificate-card__img-placeholder">
+                <i class="bi bi-patch-check"></i>
+              </div>
+              <h4>Git &amp; GitHub</h4>
+              <p>IBM</p>
+            </div>
+            <div class="certificate-card reveal-up" data-lightbox-item>
+              <div class="certificate-card__img-placeholder">
+                <i class="bi bi-patch-check"></i>
+              </div>
+              <h4>CS50x</h4>
+              <p>Harvard University (edX)</p>
+            </div>
+            <div class="certificate-card reveal-up" data-lightbox-item>
+              <div class="certificate-card__img-placeholder">
+                <i class="bi bi-patch-check"></i>
+              </div>
+              <h4>SOFTEC 2K26</h4>
+              <p>FAST NUCES, Lahore</p>
+            </div>
+            <div class="certificate-card reveal-up" data-lightbox-item>
+              <div class="certificate-card__img-placeholder">
+                <i class="bi bi-patch-check"></i>
+              </div>
+              <h4>Crash Course on Python</h4>
+              <p>Google</p>
+            </div>
+            <div class="certificate-card certificate-card--future reveal-up">
+              <div class="certificate-card__img-placeholder">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <h4>Future AI Certifications</h4>
+              <p>Reserved for upcoming credentials</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section id="services" class="section" aria-labelledby="services-heading">
+        <div class="container">
+          <p class="section-eyebrow reveal-up">What I Do</p>
+          <h2 id="services-heading" class="section-heading reveal-up">
+            Services
+          </h2>
+
+          <div class="services-grid">
+            <div class="service-card reveal-up">
+              <i class="bi bi-hdd-network"></i>
+              <h4>Backend Development</h4>
+              <p>
+                Designing reliable, maintainable server-side systems in Python
+                and Django.
+              </p>
+            </div>
+            <div class="service-card reveal-up">
+              <i class="bi bi-plug"></i>
+              <h4>API Development</h4>
+              <p>
+                Building clean, well-documented REST APIs that are easy to
+                integrate.
+              </p>
+            </div>
+            <div class="service-card reveal-up">
+              <i class="bi bi-window-stack"></i>
+              <h4>Web Application Development</h4>
+              <p>End-to-end web apps, from data model to deployed interface.</p>
+            </div>
+            <div class="service-card reveal-up">
+              <i class="bi bi-stars"></i>
+              <h4>AI Application Development</h4>
+              <p>
+                Integrating LLMs into products with thoughtful, grounded
+                workflows.
+              </p>
+            </div>
+            <div class="service-card reveal-up">
+              <i class="bi bi-search"></i>
+              <h4>RAG System Design</h4>
+              <p>
+                Retrieval pipelines that keep AI answers accurate and traceable.
+              </p>
+            </div>
+            <div class="service-card reveal-up">
+              <i class="bi bi-chat-dots"></i>
+              <h4>Technical Consulting</h4>
+              <p>Reserved for future engagements — reach out to discuss.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CALL TO ACTION ============ -->
+      <section class="cta-band" aria-labelledby="cta-heading">
+        <div class="container cta-band__inner reveal-up">
+          <h2 id="cta-heading">Let's Build Something Amazing Together</h2>
+          <p>
+            I am always excited to collaborate on impactful software engineering
+            and AI projects. Whether it's backend development, intelligent
+            applications, or innovative ideas, I'd love to connect.
+          </p>
+          <div class="cta-band__actions">
+            <a href="#contact" class="btn-glow btn-glow--primary">Contact Me</a>
+            <a
+              href="assets/resume/Asad_Abbas_Resume.pdf"
+              class="btn-glow btn-glow--ghost"
+              download
+              >Download Resume</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <div class="container">
+          <p class="section-eyebrow reveal-up">Get In Touch</p>
+          <h2 id="contact-heading" class="section-heading reveal-up">
+            Contact
+          </h2>
+
+          <div class="contact-grid">
+            <form class="contact-form reveal-up" id="contact-form" method="post" action="https://formspree.io/f/xrpzepry">
+              <div class="form-row">
+                <label for="cf-name">Name</label>
+                <input
+                  type="text"
+                  id="cf-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+              <div class="form-row">
+                <label for="cf-email">Email</label>
+                <input
+                  type="email"
+                  id="cf-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+              <div class="form-row">
+                <label for="cf-subject">Subject</label>
+                <input type="text" id="cf-subject" name="subject" required />
+              </div>
+              <div class="form-row">
+                <label for="cf-message">Message</label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-glow btn-glow--primary">
+                Send Message
+              </button>
+              <p
+                class="form-status"
+                id="form-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+
+            <div class="contact-cards reveal-up">
+              <a class="contact-card" href="mailto:asadse2006@gmail.com">
+                <i class="bi bi-envelope"></i>
+                <div>
+                  <p>Email</p>
+                  <span id="email-copy-text">asadse2006@gmail.com</span>
+                </div>
+                <button
+                  class="copy-email-btn"
+                  id="copy-email-btn"
+                  aria-label="Copy email address"
+                  type="button"
+                >
+                  <i class="bi bi-clipboard"></i>
+                </button>
+              </a>
+              <a
+                class="contact-card"
+                href="https://linkedin.com/in/asadabbasse2006"
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="bi bi-linkedin"></i>
+                <div>
+                  <p>LinkedIn</p>
+                  <span>/in/asadabbasse2006</span>
+                </div>
+              </a>
+              <a
+                class="contact-card"
+                href="https://github.com/asadabbasse2006"
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="bi bi-github"></i>
+                <div>
+                  <p>GitHub</p>
+                  <span>/asadabbasse2006</span>
+                </div>
+              </a>
+              <a
+                class="contact-card"
+                href="https://youtube.com/@asadabbasse2006"
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="bi bi-youtube"></i>
+                <div>
+                  <p>YouTube</p>
+                  <span>@asadabbasse2006</span>
+                </div>
+              </a>
+              <div class="contact-card contact-card--static">
+                <i class="bi bi-geo-alt"></i>
+                <div>
+                  <p>Location</p>
+                  <span>Pakistan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo"
+            ><span class="nav-logo__bracket">&lt;</span>Asad<span
+              class="nav-logo__accent"
+              >.dev</span
+            ><span class="nav-logo__bracket">/&gt;</span></a
+          >
+          <p>
+            Backend &amp; AI Software Engineer building intelligent systems.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-social">
+          <h5>Connect</h5>
+          <div class="footer-social__icons">
+            <a
+              href="https://github.com/asadabbasse2006"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub"
+              ><i class="bi bi-github"></i
+            ></a>
+            <a
+              href="https://linkedin.com/in/asadabbasse2006"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              ><i class="bi bi-linkedin"></i
+            ></a>
+            <a
+              href="https://youtube.com/@asadabbasse2006"
+              target="_blank"
+              rel="noopener"
+              aria-label="YouTube"
+              ><i class="bi bi-youtube"></i
+            ></a>
+            <a href="mailto:asadse2006@gmail.com" aria-label="Email"
+              ><i class="bi bi-envelope"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© <span id="footer-year"></span> Asad Abbas. All rights reserved.</p>
+        <button id="back-to-top" aria-label="Back to top">
+          <i class="bi bi-arrow-up"></i>
+        </button>
+      </div>
+    </footer>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image preview"
+      hidden
+    >
+      <button
+        class="lightbox__close"
+        id="lightbox-close"
+        aria-label="Close preview"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="lightbox__content" id="lightbox-content"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/particles.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
