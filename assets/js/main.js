@@ -14,25 +14,35 @@
     if (!screen || !bar) return;
 
     let progress = 0;
-    const tick = () => {
-      progress += Math.random() * 18 + 6;
-      bar.style.width = Math.min(progress, 100) + '%';
-      if (progress < 100) {
-        window.__loaderTimeout = setTimeout(tick, 140);
-      }
-    };
-    tick();
+    let finished = false;
+    let timer = null;
 
-    window.addEventListener('load', () => {
+    const tick = () => {
+      if (finished) return;
+      progress = Math.min(progress + Math.random() * 18 + 6, 90);
+      bar.style.width = progress + '%';
+      timer = setTimeout(tick, 120);
+    };
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
       bar.style.width = '100%';
       setTimeout(() => {
         screen.classList.add('is-hidden');
-        setTimeout(() => screen.setAttribute('aria-hidden', 'true'), 650);
-      }, 350);
-    });
+        screen.setAttribute('aria-hidden', 'true');
+      }, prefersReducedMotion ? 0 : 200);
+    };
 
-    // Safety net: never trap the user behind the loader
-    setTimeout(() => screen.classList.add('is-hidden'), 4000);
+    tick();
+    if (document.readyState === 'complete') {
+      finish();
+    } else {
+      window.addEventListener('load', finish, { once: true });
+    }
+    // Safety net: never keep the page behind the loader for long, even if a CDN asset is slow
+    setTimeout(finish, 1800);
   }
 
   /* ---------- Navbar: solid-on-scroll + mobile toggle ---------- */
@@ -55,12 +65,24 @@
         toggle.setAttribute('aria-expanded', String(isOpen));
       });
 
-      links.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => {
-          links.classList.remove('is-open');
-          toggle.classList.remove('is-active');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
+      const closeMenu = () => {
+        links.classList.remove('is-open');
+        toggle.classList.remove('is-active');
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+
+      links.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && links.classList.contains('is-open')) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (links.classList.contains('is-open') && !links.contains(e.target) && !toggle.contains(e.target)) {
+          closeMenu();
+        }
       });
     }
   }
@@ -109,22 +131,24 @@
   function initCopyEmail() {
     const btn = document.getElementById('copy-email-btn');
     const text = document.getElementById('email-copy-text');
+    const status = document.getElementById('copy-status');
     if (!btn || !text) return;
 
-    btn.addEventListener('click', async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+    const say = (message) => {
+      if (!status) return;
+      status.textContent = message;
+      setTimeout(() => { status.textContent = ''; }, 2500);
+    };
+
+    btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(text.textContent.trim());
         const icon = btn.querySelector('i');
-        icon.classList.remove('bi-clipboard');
-        icon.classList.add('bi-check-lg');
-        setTimeout(() => {
-          icon.classList.remove('bi-check-lg');
-          icon.classList.add('bi-clipboard');
-        }, 1600);
+        icon.classList.replace('bi-clipboard', 'bi-check-lg');
+        setTimeout(() => icon.classList.replace('bi-check-lg', 'bi-clipboard'), 1600);
+        say('Email address copied to clipboard.');
       } catch (err) {
-        /* Clipboard API unavailable — fail silently, mailto link still works */
+        say('Could not copy automatically. The mail link still works.');
       }
     });
   }
@@ -218,30 +242,54 @@ function initContactForm() {
     });
   }
 
-  /* ---------- Lightbox (certificates) ---------- */
+  /* ---------- Lightbox (certificates) ----------
+     Opt-in per card: add `data-lightbox-item` and, optionally, `data-image="path/to/certificate.png"`
+     (plus `data-image-alt`) to a .certificate-card. Cards without the attribute stay static. */
   function initLightbox() {
     const lightbox = document.getElementById('lightbox');
     const content = document.getElementById('lightbox-content');
     const closeBtn = document.getElementById('lightbox-close');
     const items = document.querySelectorAll('[data-lightbox-item]');
-    if (!lightbox || !content || !items.length) return;
+    if (!lightbox || !content || !closeBtn || !items.length) return;
+
+    let lastFocus = null;
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
 
     function open(item) {
-      const title = item.querySelector('h4')?.textContent || '';
+      lastFocus = document.activeElement;
+      const title = item.querySelector('h3, h4')?.textContent || '';
       const sub = item.querySelector('p')?.textContent || '';
-      content.innerHTML =
-        '<div class="lightbox-card">' +
-        '<i class="bi bi-patch-check" style="font-size:3rem;color:var(--primary);"></i>' +
-        '<h3 style="margin-top:16px;color:#fff;">' + title + '</h3>' +
-        '<p style="color:var(--text-muted);margin-top:6px;">' + sub + '</p>' +
-        '</div>';
+      const card = el('div', 'lightbox-card');
+
+      if (item.dataset.image) {
+        const img = el('img', 'lightbox-image');
+        img.src = item.dataset.image;
+        img.alt = item.dataset.imageAlt || title;
+        card.appendChild(img);
+      } else {
+        const icon = el('i', 'bi bi-patch-check lightbox-icon');
+        icon.setAttribute('aria-hidden', 'true');
+        card.appendChild(icon);
+      }
+      card.appendChild(el('h3', 'lightbox-title', title));
+      card.appendChild(el('p', 'lightbox-sub', sub));
+
+      content.replaceChildren(card);
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
     }
+
     function close() {
       lightbox.hidden = true;
       document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     }
 
     items.forEach((item) => {
@@ -261,7 +309,10 @@ function initContactForm() {
       if (e.target === lightbox) close();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !lightbox.hidden) close();
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') close();
+      // The close button is the only focusable control: keep focus inside the dialog
+      if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
     });
   }
 
@@ -274,19 +325,70 @@ function initContactForm() {
     if (!palette || !input || !list) return;
 
     const items = Array.from(list.querySelectorAll('li'));
-    items.forEach((li, i) => li.style.setProperty('--delay', i));
+    let active = -1;
+    let lastFocus = null;
+
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-controls', list.id);
+    input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-autocomplete', 'list');
+    items.forEach((li, i) => {
+      li.style.setProperty('--delay', i);
+      li.id = 'cmdk-item-' + i;
+      li.setAttribute('aria-selected', 'false');
+    });
+
+    const visibleItems = () => items.filter((li) => !li.hidden);
+
+    function setActive(index) {
+      const visible = visibleItems();
+      items.forEach((li) => {
+        li.classList.remove('is-selected');
+        li.setAttribute('aria-selected', 'false');
+      });
+      if (!visible.length) {
+        active = -1;
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      active = (index + visible.length) % visible.length;
+      const li = visible[active];
+      li.classList.add('is-selected');
+      li.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', li.id);
+      li.scrollIntoView({ block: 'nearest' });
+    }
 
     function open() {
+      lastFocus = document.activeElement;
       palette.hidden = false;
       input.value = '';
       items.forEach((li) => (li.hidden = false));
-      setTimeout(() => input.focus(), 30);
+      setActive(0);
+      input.focus();
       document.body.style.overflow = 'hidden';
     }
     function close() {
       palette.hidden = true;
       document.body.style.overflow = '';
-      if (trigger) trigger.focus();
+      const target = lastFocus && document.contains(lastFocus) ? lastFocus : trigger;
+      if (target) target.focus();
+    }
+
+    function run(li) {
+      const target = li.dataset.target;
+      const action = li.dataset.action;
+      close();
+      if (target) {
+        const section = document.querySelector(target);
+        if (section) setTimeout(() => section.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' }), 60);
+      } else if (action === 'resume') {
+        const resumeLink = document.querySelector('.btn-resume');
+        if (resumeLink) resumeLink.click();
+      } else if (action === 'copy-email') {
+        const copyBtn = document.getElementById('copy-email-btn');
+        if (copyBtn) copyBtn.click();
+      }
     }
 
     if (trigger) trigger.addEventListener('click', open);
@@ -302,31 +404,28 @@ function initContactForm() {
       }
     });
 
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const li = visibleItems()[active];
+        if (li) run(li);
+      } else if (e.key === 'Tab') {
+        e.preventDefault(); // the search field is the only tab stop inside the dialog
+      }
+    });
+
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
       items.forEach((li) => {
         const label = li.textContent.toLowerCase();
         li.hidden = q.length > 0 && !label.includes(q);
       });
+      setActive(0);
     });
 
-    items.forEach((li) => {
-      li.addEventListener('click', () => {
-        const target = li.dataset.target;
-        const action = li.dataset.action;
-        close();
-        if (target) {
-          const el = document.querySelector(target);
-          if (el) setTimeout(() => el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' }), 60);
-        } else if (action === 'resume') {
-          const resumeLink = document.querySelector('.btn-resume');
-          if (resumeLink) resumeLink.click();
-        } else if (action === 'copy-email') {
-          const copyBtn = document.getElementById('copy-email-btn');
-          if (copyBtn) copyBtn.click();
-        }
-      });
-    });
+    items.forEach((li) => li.addEventListener('click', () => run(li)));
   }
 
   /* ---------- Custom cursor ---------- */
@@ -340,22 +439,28 @@ function initContactForm() {
     let ringY = window.innerHeight / 2;
     let targetX = ringX;
     let targetY = ringY;
-
-    window.addEventListener('mousemove', (e) => {
-      dot.style.left = e.clientX + 'px';
-      dot.style.top = e.clientY + 'px';
-      targetX = e.clientX;
-      targetY = e.clientY;
-    });
+    let rafId = null;
 
     function animateRing() {
       ringX += (targetX - ringX) * 0.18;
       ringY += (targetY - ringY) * 0.18;
       ring.style.left = ringX + 'px';
       ring.style.top = ringY + 'px';
-      requestAnimationFrame(animateRing);
+      // Only keep looping while the ring is still catching up to the pointer
+      if (Math.abs(targetX - ringX) > 0.1 || Math.abs(targetY - ringY) > 0.1) {
+        rafId = requestAnimationFrame(animateRing);
+      } else {
+        rafId = null;
+      }
     }
-    animateRing();
+
+    window.addEventListener('mousemove', (e) => {
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (rafId === null) rafId = requestAnimationFrame(animateRing);
+    });
 
     const interactive = 'a, button, [role="button"], input, textarea, .project-card, .skill-tag';
     document.addEventListener('mouseover', (e) => {
@@ -363,6 +468,58 @@ function initContactForm() {
     });
     document.addEventListener('mouseout', (e) => {
       if (e.target.closest(interactive)) ring.classList.remove('is-active');
+    });
+  }
+
+  /* ---------- Optional third-party stat widgets ----------
+     The GitHub/LeetCode images come from free external services that can be slow, rate-limited,
+     or offline. If one fails (or takes too long once it is near the viewport), replace it with a
+     plain link to the real profile so the section never shows a broken image. */
+  function initStatWidgets() {
+    const widgets = document.querySelectorAll('img[data-widget]');
+    if (!widgets.length) return;
+    const TIMEOUT_MS = 12000;
+
+    widgets.forEach((img) => {
+      let settled = false;
+      let timer = null;
+
+      const useFallback = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        const box = document.createElement('div');
+        box.className = 'widget-fallback';
+        const message = document.createElement('p');
+        message.textContent = 'Live stats are unavailable right now.';
+        box.appendChild(message);
+        if (img.dataset.fallbackHref) {
+          const link = document.createElement('a');
+          link.href = img.dataset.fallbackHref;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = img.dataset.fallbackLabel || 'Open profile';
+          box.appendChild(link);
+        }
+        img.replaceWith(box);
+      };
+
+      img.addEventListener('error', useFallback);
+      img.addEventListener('load', () => {
+        if (img.naturalWidth === 0) { useFallback(); return; }
+        settled = true;
+        clearTimeout(timer);
+      });
+
+      // Lazy images only start downloading near the viewport, so start the clock then
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          if (!settled) timer = setTimeout(useFallback, TIMEOUT_MS);
+        }, { rootMargin: '300px 0px' });
+        observer.observe(img);
+      }
     });
   }
 
@@ -379,37 +536,6 @@ function initContactForm() {
     initLightbox();
     initCommandPalette();
     initCustomCursor();
+    initStatWidgets();
   });
 })();
-
-function initLeetCodeStats() {
-  const username = 'YOUR_LEETCODE_USERNAME';
-  fetch(`https://leetcode-stats-api.herokuapp.com/${username}`)
-    .then((res) => res.json())
-    .then((data) => {
-      const solvedEl = document.getElementById('lc-solved');
-      if (solvedEl && data.totalSolved) solvedEl.dataset.count = data.totalSolved;
-      const rankEl = document.getElementById('lc-rating');
-      if (rankEl && data.ranking) rankEl.textContent = data.ranking;
-    })
-    .catch(() => { /* API unreachable — placeholders stay as-is */ });
-}
-
-function initGitHubStats() {
-  fetch('https://api.github.com/users/YOUR_GITHUB_USERNAME')
-    .then((res) => res.json())
-    .then((data) => {
-      const cards = document.querySelectorAll('.github-stats .stat-num');
-      if (cards[0]) cards[0].dataset.count = data.public_repos;
-      if (cards[2]) cards[2].dataset.count = data.followers;
-    })
-    .catch(() => {});
-  fetch(`https://api.github.com/users/asadabbasse2006/repos?per_page=100`)
-    .then((res) => res.json())
-    .then((repos) => {
-      const stars = repos.reduce((sum, r) => sum + r.stargazers_count, 0);
-      const el = document.querySelectorAll('.github-stats .stat-num')[1];
-      if (el) el.dataset.count = stars;
-    })
-    .catch(() => {});
-}

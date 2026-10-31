@@ -184,7 +184,6 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       bar.style.width = pct + '%';
-      bar.setAttribute('aria-valuenow', Math.round(pct));
     }
     update();
     window.addEventListener('scroll', update, { passive: true });

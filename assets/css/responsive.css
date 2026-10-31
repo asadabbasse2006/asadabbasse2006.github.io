@@ -7,56 +7,15 @@
 @media (max-width: 1200px) {
   :root { --container-w: 980px; }
 
-  .featured-projects-grid,
-  .all-projects-grid,
-  .skills-grid,
   .services-grid,
-  .insights-grid,
-  .testimonials-grid,
-  .certificates-grid,
-  .community-grid { grid-template-columns: repeat(2, 1fr); }
+  .certificates-grid { grid-template-columns: repeat(2, 1fr); }
 
-  .tech-stack-grid { grid-template-columns: repeat(3, 1fr); }
   .achievements-grid { grid-template-columns: repeat(3, 1fr); }
   .learning-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ---------- Tablet (<=992px) ---------- */
-@media (max-width: 992px) {
-  .hero-content {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .hero-eyebrow, .hero-name, .hero-role, .hero-intro, .hero-cta, .hero-socials {
-    grid-column: 1;
-    justify-self: center;
-  }
-  .hero-cta, .hero-socials { justify-content: center; }
-  .hero-intro { margin-left: auto; margin-right: auto; }
-  .hero-photo-frame {
-    grid-row: auto;
-    order: -1;
-    width: 190px; height: 190px;
-    margin-bottom: 12px;
-  }
-
-  .about-grid { grid-template-columns: 1fr; gap: 36px; }
-  .about-facts { grid-template-columns: repeat(3, 1fr); }
-
-  .github-grid { grid-template-columns: 1fr; }
-  .leetcode-grid { grid-template-columns: repeat(2, 1fr); }
-
-  .contact-grid { grid-template-columns: 1fr; }
-
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-brand { grid-column: span 2; }
-}
-
-/* ---------- Mobile landscape / large phones (<=768px) ---------- */
-@media (max-width: 768px) {
-  .container { padding: 0 20px; }
-  .section { padding: 80px 0; }
-
+/* ---------- Compact navigation (<=1100px): eight links no longer fit beside the actions ---------- */
+@media (max-width: 1100px) {
   /* Nav collapses into a slide-down panel */
   .nav-toggle { display: flex; }
   .nav-links {
@@ -81,7 +40,7 @@
     visibility: visible;
     pointer-events: auto;
   }
-  .nav-links a { padding: 14px 16px; text-align: center; border-radius: var(--radius-sm); }
+  .nav-links a { display: block; padding: 14px 16px; text-align: center; border-radius: var(--radius-sm); }
   .nav-links a::after { display: none; }
   .nav-links a.is-active, .nav-links a:hover { background: rgba(59,130,246,0.1); }
 
@@ -90,21 +49,53 @@
   .nav-toggle.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   .nav-icon-btn kbd { display: none; }
+}
 
-  .featured-projects-grid,
-  .all-projects-grid,
-  .skills-grid,
+/* ---------- Tablet (<=992px) ---------- */
+@media (max-width: 992px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-eyebrow, .hero-name, .hero-role, .hero-intro, .hero-cta, .hero-socials {
+    grid-column: 1;
+    justify-self: center;
+  }
+  .hero-cta, .hero-socials { justify-content: center; }
+  .hero-intro { margin-left: auto; margin-right: auto; }
+  .hero-photo-frame {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+    order: -1;
+    width: 190px; height: 190px;
+    margin-bottom: 12px;
+  }
+
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .about-facts { grid-template-columns: repeat(3, 1fr); }
+
+  .github-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: span 2; }
+}
+
+/* ---------- Mobile landscape / large phones (<=768px) ---------- */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+
+
   .services-grid,
-  .insights-grid,
-  .testimonials-grid,
   .certificates-grid,
-  .community-grid,
-  .tech-stack-grid,
   .achievements-grid,
   .learning-grid,
   .about-facts { grid-template-columns: repeat(2, 1fr); }
 
-  .leetcode-grid { grid-template-columns: repeat(2, 1fr); }
+  .skill-category { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
+  .skill-category h3 { padding-top: 0; }
+  .project-card__body { padding: 24px; }
 
   .roadmap { flex-direction: column; align-items: stretch; }
 
@@ -118,29 +109,19 @@
 
 /* ---------- Mobile (<=576px) ---------- */
 @media (max-width: 576px) {
+  .hero-eyebrow { font-size: 0.76rem; }
   .hero-cta { flex-direction: column; width: 100%; }
   .hero-cta .btn-glow { justify-content: center; width: 100%; }
 
   .about-facts { grid-template-columns: repeat(2, 1fr); }
 
-  .featured-projects-grid,
-  .all-projects-grid,
-  .skills-grid,
   .services-grid,
-  .insights-grid,
-  .testimonials-grid,
   .certificates-grid,
-  .community-grid,
-  .tech-stack-grid,
   .achievements-grid,
-  .learning-grid,
-  .leetcode-grid { grid-template-columns: 1fr; }
-
-  .project-filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .learning-grid { grid-template-columns: 1fr; }
 
   .all-projects-header { flex-direction: column; align-items: flex-start; }
 
-  .cta-band { padding: 72px 0; }
   .cta-band__actions { flex-direction: column; }
   .cta-band__actions .btn-glow { width: 100%; justify-content: center; }
 

@@ -35,12 +35,6 @@
 }
 .reveal-fade.is-visible { opacity: 1; }
 
-/* ---------- Loader ---------- */
-@keyframes loader-shimmer {
-  0% { background-position: -120px 0; }
-  100% { background-position: 120px 0; }
-}
-
 /* ---------- Pulse dot (hero availability indicator) ---------- */
 @keyframes pulse-dot {
   0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
@@ -85,76 +79,6 @@
   50% { transform: translate(-20px, 26px); }
 }
 
-/* ---------- Floating geometric shapes ---------- */
-.floating-shape--1 { animation: float-a 7s ease-in-out infinite; }
-.floating-shape--2 { animation: float-b 9s ease-in-out infinite; }
-.floating-shape--3 { animation: float-c 8s ease-in-out infinite; }
-
-@keyframes float-a {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-18px) rotate(8deg); }
-}
-@keyframes float-b {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(16px); }
-}
-@keyframes float-c {
-  0%, 100% { transform: translateY(0) rotate(20deg); }
-  50% { transform: translateY(-14px) rotate(28deg); }
-}
-
-/* ---------- Gradient text shimmer on hero name ---------- */
-.hero-name {
-  background-size: 200% auto;
-  animation: gradient-shift 6s ease-in-out infinite;
-}
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* ---------- Glowing CTA buttons ---------- */
-.btn-glow--primary {
-  animation: glow-pulse 3.4s ease-in-out infinite;
-}
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 8px 24px var(--glow); }
-  50% { box-shadow: 0 8px 34px rgba(59, 130, 246, 0.55); }
-}
-
-/* ---------- Card hover lift (transition already declared on cards; this refines timing) ---------- */
-.project-card,
-.skill-category,
-.fact-card,
-.achievement-card,
-.certificate-card,
-.service-card,
-.insight-card,
-.tech-icon,
-.learning-card {
-  will-change: transform;
-}
-
-/* ---------- Animated timeline dot pulse ---------- */
-.timeline-dot {
-  animation: timeline-pulse 2.4s ease-in-out infinite;
-}
-@keyframes timeline-pulse {
-  0%, 100% { box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.18); }
-  50% { box-shadow: 0 0 0 9px rgba(59, 130, 246, 0.1); }
-}
-
-/* ---------- Roadmap active-step pulse ---------- */
-.roadmap-step--active .roadmap-marker i {
-  display: inline-block;
-  animation: spin-slow 3s linear infinite;
-}
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
 /* ---------- Command palette list item entrance (stagger via JS-set --delay) ---------- */
 .command-palette__list li {
   animation: cmdk-item-in 0.25s var(--ease) both;
@@ -181,9 +105,7 @@
 /* ---------- Respect reduced motion globally for keyframe-driven decoration ---------- */
 @media (prefers-reduced-motion: reduce) {
   .blob--one, .blob--two, .blob--three,
-  .floating-shape--1, .floating-shape--2, .floating-shape--3,
-  .hero-name, .btn-glow--primary, .timeline-dot,
-  .roadmap-step--active .roadmap-marker i, .loader-bracket {
+  .loader-bracket {
     animation: none !important;
   }
 }
