@@ -1,13 +1,14 @@
 /* =========================================================
-   ASAD ABBAS — PORTFOLIO
-   animations.js — scroll reveal, typing, counters, micro-interactions
+   ASAD ABBAS — PORTFOLIO ANIMATIONS & REVEALS
+   Scroll Reveal, Typing Effect, Parallax & Micro-Interactions
    ========================================================= */
+
 (function () {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Scroll Reveal Animation ---------- */
   function initScrollReveal() {
     const targets = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-fade');
     if (!targets.length) return;
@@ -17,16 +18,19 @@
       return;
     }
 
-    // Stagger siblings within the same section for a natural cascade
+    // Stagger siblings naturally
     const groups = new Map();
     targets.forEach((el) => {
       const parent = el.parentElement;
       if (!groups.has(parent)) groups.set(parent, []);
       groups.get(parent).push(el);
     });
+
     groups.forEach((siblings) => {
       siblings.forEach((el, i) => {
-        if (!el.style.getPropertyValue('--delay')) el.style.setProperty('--delay', i % 8);
+        if (!el.style.getPropertyValue('--delay')) {
+          el.style.setProperty('--delay', i % 6);
+        }
       });
     });
 
@@ -39,18 +43,23 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
 
     targets.forEach((el) => observer.observe(el));
   }
 
-  /* ---------- Typing animation (hero role line) ---------- */
+  /* ---------- Typing Animation (Hero Positioning Line) ---------- */
   function initTypingAnimation() {
     const el = document.getElementById('typing-target');
     if (!el) return;
 
-    const roles = ['Software Engineer', 'Backend Developer', 'AI & LLM Engineer'];
+    const roles = [
+      'Software Engineer',
+      'Backend Developer',
+      'Applied AI Developer',
+      'Python & REST API Engineer'
+    ];
 
     if (prefersReducedMotion) {
       el.textContent = roles[0];
@@ -69,7 +78,7 @@
         el.textContent = current.slice(0, charIndex);
         if (charIndex === current.length) {
           deleting = true;
-          setTimeout(tick, 1500);
+          setTimeout(tick, 2000);
           return;
         }
       } else {
@@ -81,66 +90,23 @@
         }
       }
 
-      setTimeout(tick, deleting ? 45 : 85);
+      setTimeout(tick, deleting ? 40 : 80);
     }
 
     tick();
   }
 
-  /* ---------- Animated counters ---------- */
-  function initCounters() {
-    const counters = document.querySelectorAll('.stat-num[data-count]');
-    if (!counters.length) return;
-
-    function animateCounter(el) {
-      const target = parseInt(el.dataset.count, 10) || 0;
-      if (prefersReducedMotion || target === 0) {
-        el.textContent = target;
-        return;
-      }
-      const duration = 1400;
-      const start = performance.now();
-
-      function frame(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
-        el.textContent = Math.floor(eased * target);
-        if (progress < 1) requestAnimationFrame(frame);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(frame);
-    }
-
-    if (!('IntersectionObserver' in window)) {
-      counters.forEach(animateCounter);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    counters.forEach((el) => observer.observe(el));
-  }
-
-  /* ---------- Magnetic buttons ---------- */
+  /* ---------- Magnetic Button Feel ---------- */
   function initMagneticButtons() {
     if (prefersReducedMotion || window.matchMedia('(hover: none)').matches) return;
-    const buttons = document.querySelectorAll('.btn-glow, .btn-outline-glow');
+    const buttons = document.querySelectorAll('.btn-glow--primary, .btn-resume');
 
     buttons.forEach((btn) => {
       btn.addEventListener('mousemove', (e) => {
         const rect = btn.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.12}px, ${y * 0.25}px)`;
+        btn.style.transform = `translate(${x * 0.1}px, ${y * 0.18}px)`;
       });
       btn.addEventListener('mouseleave', () => {
         btn.style.transform = '';
@@ -148,14 +114,13 @@
     });
   }
 
-  /* ---------- Hero mouse-parallax on blobs/shapes ---------- */
+  /* ---------- Hero Parallax on Ambient Blobs ---------- */
   function initHeroParallax() {
     if (prefersReducedMotion || window.matchMedia('(hover: none)').matches) return;
     const hero = document.querySelector('.hero');
     if (!hero) return;
 
     const blobs = hero.querySelectorAll('.blob');
-    const shapes = hero.querySelectorAll('.floating-shape');
 
     hero.addEventListener('mousemove', (e) => {
       const rect = hero.getBoundingClientRect();
@@ -163,19 +128,13 @@
       const py = (e.clientY - rect.top) / rect.height - 0.5;
 
       blobs.forEach((blob, i) => {
-        const depth = (i + 1) * 10;
-        blob.style.marginLeft = `${px * depth}px`;
-        blob.style.marginTop = `${py * depth}px`;
-      });
-      shapes.forEach((shape, i) => {
-        const depth = (i + 1) * 6;
-        shape.style.marginLeft = `${-px * depth}px`;
-        shape.style.marginTop = `${-py * depth}px`;
+        const depth = (i + 1) * 12;
+        blob.style.transform = `translate(${px * depth}px, ${py * depth}px)`;
       });
     });
   }
 
-  /* ---------- Scroll progress bar ---------- */
+  /* ---------- Scroll Progress Bar ---------- */
   function initScrollProgress() {
     const bar = document.getElementById('scroll-progress');
     if (!bar) return;
@@ -193,7 +152,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initTypingAnimation();
-    initCounters();
     initMagneticButtons();
     initHeroParallax();
     initScrollProgress();
